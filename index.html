@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d12">
+  <title>Rock Paper Scissors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <button class="icon-button" id="soundButton" type="button" aria-label="Mute sound" title="Mute sound">
+        <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Zm5.5 3.5a5 5 0 0 1 0 7M19 6a8 8 0 0 1 0 12"/></svg>
+        <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Zm5 5 5 5m0-5-5 5"/></svg>
+      </button>
+      <h1>ROCK <span>PAPER</span> SCISSORS</h1>
+      <button class="icon-button" id="resetButton" type="button" aria-label="Reset game" title="Reset game">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 11V5m0 6h-6"/></svg>
+      </button>
+    </header>
+
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div class="score-card player-score">
+        <p>YOU</p>
+        <strong id="playerScore">0</strong>
+      </div>
+      <div class="round-status">
+        <span id="roundLabel">ROUND 1</span>
+      </div>
+      <div class="score-card cpu-score">
+        <p>CPU</p>
+        <strong id="cpuScore">0</strong>
+      </div>
+    </section>
+
+    <section class="arena" aria-live="polite">
+      <div class="choice-side">
+        <div class="choice-display player-display" id="playerDisplay">
+          <span class="choice-emoji">✊</span>
+          <span class="choice-name">YOU</span>
+        </div>
+      </div>
+      <div class="versus">VS</div>
+      <div class="choice-side">
+        <div class="choice-display cpu-display" id="cpuDisplay">
+          <span class="choice-emoji">✊</span>
+          <span class="choice-name">CPU</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="result" id="result">Choose your move</div>
+
+    <section class="controls" aria-label="Choose a move">
+      <button class="move-button" type="button" data-choice="rock">
+        <span class="move-emoji">✊</span>
+        <span>ROCK</span>
+      </button>
+      <button class="move-button" type="button" data-choice="paper">
+        <span class="move-emoji">✋</span>
+        <span>PAPER</span>
+      </button>
+      <button class="move-button" type="button" data-choice="scissors">
+        <span class="move-emoji">✌️</span>
+        <span>SCISSORS</span>
+      </button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
